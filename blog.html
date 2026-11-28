@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Fall of Rome: A Reader’s Atlas</title>
+  <style>
+    html, body, iframe { display: block; width: 100%; height: 100%; margin: 0; border: 0; }
+  </style>
+  <template id="blog-link-styles"><style>
+:is(#sourcesDialog, #noteDialog, #studyDialog, #locationDialog, #passageDialog, #quickNoteDialog, #reading) a[href^="http"] {
+  color: #43777B !important;
+  text-decoration: none !important;
+}
+  </style></template>
+</head>
+<body>
+  <noscript><a href="./index.html">Open The Fall of Rome: A Reader’s Atlas</a></noscript>
+  <script>
+    const applicationURL = new URL("./index.html", location.href);
+    applicationURL.search = location.search;
+    applicationURL.searchParams.delete("blogLinks");
+    applicationURL.hash = location.hash;
+
+    if (new URLSearchParams(location.search).get("blogLinks") === "teal") {
+      const frame = document.createElement("iframe");
+      frame.title = document.title;
+      frame.allow = "autoplay; fullscreen";
+      frame.allowFullscreen = true;
+      frame.addEventListener("load", () => {
+        const styles = document.getElementById("blog-link-styles").content.cloneNode(true);
+        if (frame.contentDocument) frame.contentDocument.head.append(styles);
+      });
+      frame.src = applicationURL.href;
+      document.body.append(frame);
+    } else {
+      location.replace(applicationURL.href);
+    }
+  </script>
+</body>
+</html>
